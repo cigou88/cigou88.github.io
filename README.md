@@ -143,3 +143,12 @@ Add a few **aliases** to your shell configuration file.
   alias ..='cd ..'
   ```
 
+### 7. Add a web browser
+
+- Install chromium by entering the following command:
+
+  ```bash
+  sudo pacman -S chromium
+  ```
+- You can now access it by selecting chromium after clicking the web browser icon on the desktop
+
