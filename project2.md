@@ -1,8 +1,4 @@
----
-title: "Project 2: Self-Hosted Voting App with Docker Compose on Proxmox"
----
-
-# Project 2: Self-Hosted Voting App with Docker Compose on Proxmox
+# Project 2: Voting App Example on Docker Compose
 
 
 ## 1. Snapshot the VM
@@ -11,7 +7,7 @@ Before making any changes, I took a snapshot so I could roll back if anything br
 
 In Proxmox: select the VM → Snapshots → Take Snapshot.
 
-![Proxmox Snapshots tab](screenshots/snapshots.png)
+![Proxmox Snapshots tab](/screenshots/snapshots.png)
 
 ---
 
@@ -47,8 +43,7 @@ sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin d
 ```
 Refreshes the package list to include Docker's repo, then installs Docker Engine, its CLI, the container runtime, and the Compose plugin.
 
-### Post-install checks
-
+### Post-install
 ```bash
 sudo systemctl enable --now docker
 ```
@@ -164,11 +159,11 @@ docker compose ps
 ```
 Lists the containers and their status. All five should be listed as up, with db and redis marked healthy.
 
-![docker compose ps](screenshots/compose-ps.png)
+![docker compose ps](/screenshots/compose-ps.png)
 
 The vote page at `http://<vm-ip>:8080`:
 
-![Vote page](screenshots/vote-page.png)
+![Vote page](/screenshots/vote-page.png)
 
 ### Reboot test
 
@@ -388,7 +383,7 @@ Lists the archives.
 ### Proxmox VM backup
 
 In Proxmox: select the VM → **Backup** → **Backup now** → mode **Snapshot**. This backs up the whole VM, as opposed to just the app data.
-![Proxmox Backup tab](screenshots/proxmox-backup.png)
+![Proxmox Backup tab](/screenshots/proxmox-backup.png)
 
 ---
 
@@ -396,7 +391,7 @@ In Proxmox: select the VM → **Backup** → **Backup now** → mode **Snapshot*
 
 I cast votes from several browsers at `http://<vm-ip>:8080`, then checked the results.
 
-![Results before](screenshots/results-before.png)
+![Results before](/screenshots/results-before.png)
 
 ```bash
 cd ~/voting-app
@@ -434,7 +429,7 @@ docker compose up -d
 ```
 Starts the app with an empty database to prove the data is gone.
 
-![Results after delete](screenshots/results-empty.png)
+![Results after delete](/screenshots/results-empty.png)
 
 ### Restore
 
@@ -461,7 +456,7 @@ Starts the app on the restored data.
 
 ### After: data is back
 
-![Results after restore](screenshots/results-after.png)
+![Results after restore](/screenshots/results-after.png)
 
 ```bash
 docker compose exec db psql -U postgres -c "SELECT vote, count(*) FROM votes GROUP BY vote;"
