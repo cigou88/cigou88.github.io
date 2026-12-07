@@ -7,7 +7,7 @@ Before making any changes, I took a snapshot so I could roll back if anything br
 
 In Proxmox: select the VM → Snapshots → Take Snapshot.
 
-![Proxmox Snapshots tab](./screenshots/snapshots.png)
+![Proxmox Snapshots tab](./screenshots/snapshots.PNG)
 
 ---
 
@@ -159,11 +159,11 @@ docker compose ps
 ```
 Lists the containers and their status. All five should be listed as up, with db and redis marked healthy.
 
-![docker compose ps](/screenshots/compose-ps.png)
+![docker compose ps](/screenshots/compose-ps.PNG)
 
 The vote page at `http://<vm-ip>:8080`:
 
-![Vote page](/screenshots/vote-page.png)
+![Vote page](/screenshots/vote-page.PNG)
 
 ### Reboot test
 
@@ -383,7 +383,7 @@ Lists the archives.
 ### Proxmox VM backup
 
 In Proxmox: select the VM → **Backup** → **Backup now** → mode **Snapshot**. This backs up the whole VM, as opposed to just the app data.
-![Proxmox Backup tab](/screenshots/proxmox-backup.png)
+![Proxmox Backup tab](/screenshots/proxmox-backup.PNG)
 
 ---
 
@@ -391,7 +391,7 @@ In Proxmox: select the VM → **Backup** → **Backup now** → mode **Snapshot*
 
 I cast votes from several browsers at `http://<vm-ip>:8080`, then checked the results.
 
-![Results before](/screenshots/results-before.png)
+![Results before](/screenshots/results-before.PNG)
 
 ```bash
 cd ~/voting-app
@@ -429,7 +429,7 @@ docker compose up -d
 ```
 Starts the app with an empty database to prove the data is gone.
 
-![Results after delete](/screenshots/results-empty.png)
+![Results after delete](/screenshots/results-empty.PNG)
 
 ### Restore
 
@@ -456,7 +456,7 @@ Starts the app on the restored data.
 
 ### After: data is back
 
-![Results after restore](/screenshots/results-after.png)
+![Results after restore](/screenshots/results-after.PNG)
 
 ```bash
 docker compose exec db psql -U postgres -c "SELECT vote, count(*) FROM votes GROUP BY vote;"
