@@ -7,7 +7,7 @@ Before making any changes, I took a snapshot so I could roll back if anything br
 
 In Proxmox: select the VM → Snapshots → Take Snapshot.
 
-![Proxmox Snapshots tab](/screenshots/snapshots.png)
+![Proxmox Snapshots tab](./screenshots/snapshots.png)
 
 ---
 
